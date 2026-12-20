@@ -89,6 +89,16 @@ dialog p { padding-top: 8px; color: var(--suave); }
 #abrir-cesta { gap: 3px; white-space: nowrap; background: transparent; }
 #abrir-cesta:hover { background: #e8dfd1; }
 .producto img { height: auto; aspect-ratio: 1; object-fit: contain; background: #e8dfd1; }
+.imagen-producto { position: relative; }
+.descuento-producto {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 8px 13px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+}
 .producto h3 { margin: 14px 0 12px; font: clamp(28px, 3vw, 38px)/1 var(--serif); }
 .compra { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
 .compra label { display: grid; gap: 5px; font-size: .78rem; color: var(--suave); }

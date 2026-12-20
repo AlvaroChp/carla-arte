@@ -47,6 +47,12 @@ for (const archivo of contenido.tienda) {
   const imagen = tarjeta.querySelector('img');
   imagen.src = imagenPieza(pieza);
   imagen.alt = pieza.alt;
+  const descuento = pieza.descuento || 0;
+  const etiquetaDescuento = tarjeta.querySelector('.descuento-producto');
+  if (descuento > 0) {
+    etiquetaDescuento.textContent = '−' + descuento + ' %';
+    etiquetaDescuento.hidden = false;
+  }
   tarjeta.querySelector('h3').textContent = titulo;
   const formulario = tarjeta.querySelector('form');
   const selector = formulario.elements.tamano;
@@ -59,7 +65,7 @@ for (const archivo of contenido.tienda) {
     [tamano.nombre, tamano.medidas].filter(Boolean).join(' · ')
   )));
   const precioBase = () => Math.round(tamanos[selector.selectedIndex].precio * 100);
-  const precioFinal = () => Math.round(precioBase() * (100 - (pieza.descuento || 0)) / 100);
+  const precioFinal = () => Math.round(precioBase() * (100 - descuento) / 100);
   const precioAnterior = formulario.querySelector('del');
   const actualizarPrecio = () => {
     precio.value = moneda.format(precioFinal() / 100);
