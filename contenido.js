@@ -1,5 +1,6 @@
 const contenidoPublicado = {
   piezas: [
+  { archivo: 'mascara-nocturna', titulo: 'Máscara nocturna', formato: 'tatuaje', tema: 'Fantasía oscura', imagen: 'assets/mascara-nocturna.png', alt: 'Tatuaje de una máscara con ojos redondos y puntas en el antebrazo' },
   { archivo: 'retrato-ginkgo', titulo: 'Entre hojas de ginkgo', formato: 'lamina', tema: 'Retrato y figura', alt: 'Retrato a puntillismo de una mujer enmarcada por hojas de ginkgo' },
   { archivo: 'golondrinas', titulo: 'Vuelo sobre el lago', formato: 'tatuaje', tema: 'Naturaleza', alt: 'Tatuaje de línea fina con tres golondrinas sobre un lago de montaña' },
   { archivo: 'ruinas-nocturnas', titulo: 'Las ruinas a medianoche', formato: 'lamina', tema: 'Fantasía oscura', alt: 'Ilustración a puntillismo de un castillo en ruinas enmarcado por una ventana' },
