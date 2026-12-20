@@ -43,7 +43,10 @@ const contenidoPublicado = {
   "tiendaCursiva": "en tinta.",
   "tiendaDescripcion": "Retratos a puntillismo, formas botánicas y escenas nocturnas.",
   "catalogoTitulo": "Colección",
-  "catalogoNota": "Ilustraciones generadas, formatos y precios de muestra."
+  "catalogoNota": "Ilustraciones generadas, formatos y precios de muestra.",
+  "portadaAlt": "Grabado en negro de una serpiente entre ramas con flores",
+  "pieNota": "Prototipo con imágenes y títulos de muestra.",
+  "cestaNota": "Tienda de demostración. El pago y los envíos quedan pendientes de configuración."
 },
   portada: 'assets/portada.webp',
   instagram: 'https://www.instagram.com/carlabs_artwork/',

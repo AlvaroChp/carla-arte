@@ -20,9 +20,16 @@ document.querySelectorAll('[data-texto]').forEach(nodo => {
   }
 });
 const portadaEditable = document.querySelector('[data-portada]');
-if (portadaEditable) portadaEditable.src = contenido.portada;
+if (portadaEditable) {
+  portadaEditable.src = contenido.portada;
+  portadaEditable.alt = contenido.textos.portadaAlt ?? portadaEditable.alt;
+}
 const instagramEditable = document.querySelector('[data-instagram]');
-if (instagramEditable) instagramEditable.href = contenido.instagram;
+if (instagramEditable) {
+  instagramEditable.href = contenido.instagram;
+  const usuario = new URL(instagramEditable.href).pathname.split('/').filter(Boolean)[0];
+  if (usuario) instagramEditable.querySelector('[data-usuario]').textContent = '@' + usuario;
+}
 
 if (new URLSearchParams(location.search).has('borrador')) {
   document.querySelectorAll('a[href="index.html"], a[href="tienda.html"]').forEach(enlace => {

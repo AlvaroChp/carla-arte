@@ -61,6 +61,22 @@ document.querySelectorAll('[data-abrir]').forEach(enlace => enlace.addEventListe
   actualizarGaleria();
 }));
 
+const temasExistentes = new Set([...document.querySelectorAll('[data-tema]')].map(enlace => enlace.dataset.tema));
+const temasNuevos = new Set(piezas.map(pieza => pieza.tema).filter(Boolean));
+for (const nombre of temasNuevos) {
+  if (temasExistentes.has(nombre)) continue;
+  const tarjeta = document.createElement('article');
+  tarjeta.className = 'tema';
+  const titulo = document.createElement('h3');
+  titulo.textContent = nombre;
+  const enlace = document.createElement('a');
+  enlace.href = '#galeria';
+  enlace.dataset.tema = nombre;
+  enlace.textContent = 'Ver piezas';
+  tarjeta.append(titulo, enlace);
+  document.querySelector('.temas').append(tarjeta);
+}
+
 document.querySelectorAll('[data-tema]').forEach(enlace => enlace.addEventListener('click', () => {
   formato = 'todo';
   tema = enlace.dataset.tema;

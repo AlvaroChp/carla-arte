@@ -280,6 +280,7 @@ const nombresTextos = {
   biografia: 'Sobre Carla · biografía', contactoTitulo: 'Contacto · título', contactoTexto: 'Contacto · texto',
   tiendaTitulo: 'Tienda · título', tiendaCursiva: 'Tienda · título en cursiva',
   tiendaDescripcion: 'Tienda · descripción', catalogoTitulo: 'Catálogo · título', catalogoNota: 'Catálogo · nota',
+  portadaAlt: 'Portada · texto alternativo', pieNota: 'Pie de página · nota', cestaNota: 'Cesta · nota',
 };
 for (const [clave, nombre] of Object.entries(nombresTextos)) {
   const etiqueta = document.createElement('label');
