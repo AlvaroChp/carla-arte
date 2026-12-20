@@ -1,4 +1,7 @@
-﻿const borrador = leerBorrador();
+let borrador = leerBorrador();
+let clienteEditor;
+let revisionBorrador;
+let guardados = Promise.resolve();
 const estado = document.querySelector('#estado');
 const listaPorfolio = document.querySelector('#lista-porfolio');
 const listaTienda = document.querySelector('#lista-tienda');
@@ -45,6 +48,26 @@ document.addEventListener('drop', detenerArrastre);
 document.addEventListener('dragend', detenerArrastre);
 
 function guardar(mensaje) {
+  if (clienteEditor) {
+    const contenido = structuredClone(borrador);
+    estado.textContent = 'Guardando borrador compartido…';
+    guardados = guardados.catch(() => {}).then(async () => {
+      try {
+        const { data, error } = await clienteEditor.from('carla_arte_contenido')
+          .update({ contenido, revision: revisionBorrador + 1, actualizado: new Date().toISOString() })
+          .eq('estado', 'borrador').eq('revision', revisionBorrador).select('revision').maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error('El borrador cambió desde otro dispositivo. Exporta tus cambios antes de recargar.');
+        revisionBorrador = data.revision;
+        estado.textContent = mensaje + ' Borrador compartido guardado.';
+      } catch (error) {
+        estado.textContent = 'No se pudo guardar en Supabase. ' + error.message;
+        throw error;
+      }
+    });
+    guardados.catch(() => {});
+    return;
+  }
   try {
     localStorage.setItem(claveBorrador, JSON.stringify(borrador));
     estado.textContent = mensaje + ' Borrador guardado.';
@@ -193,8 +216,8 @@ function editar(pieza) {
   campos.tema.value = pieza?.tema || '';
   campos.alt.value = pieza?.alt || '';
   campos.descripcion.value = pieza?.descripcion || '';
-  const imagen = pieza ? imagenPieza(pieza) : '';
-  campos.imagen.value = imagen.startsWith('data:') ? '' : imagen;
+  const imagen = pieza ? (pieza.imagen || imagenPieza(pieza)) : '';
+  campos.imagen.value = /^(data:|storage:)/.test(imagen) ? '' : imagen;
   campos.visible.checked = pieza?.porfolio !== false;
   campos.venta.checked = borrador.tienda.includes(pieza?.archivo);
   campos.descuento.value = pieza?.descuento || 0;
@@ -210,6 +233,16 @@ async function leerImagen(archivo, ruta, anterior) {
     if (!['image/png', 'image/jpeg', 'image/webp', 'image/avif'].includes(archivo.type) || archivo.size > 2_000_000) {
       throw new Error('Usa una imagen PNG, JPG, WebP o AVIF de hasta 2 MB.');
     }
+    if (clienteEditor) {
+      const ruta = crypto.randomUUID();
+      const bucket = clienteEditor.storage.from('carla-arte-obras');
+      const { error } = await bucket.upload(ruta, archivo, { contentType: archivo.type });
+      if (error) throw error;
+      const enlace = await bucket.createSignedUrl(ruta, 3600);
+      if (enlace.error) throw enlace.error;
+      imagenesSupabase.set('storage:' + ruta, enlace.data.signedUrl);
+      return 'storage:' + ruta;
+    }
     return new Promise((resolve, reject) => {
       const lector = new FileReader();
       lector.onload = () => resolve(lector.result);
@@ -218,6 +251,7 @@ async function leerImagen(archivo, ruta, anterior) {
     });
   }
   const valor = ruta.trim() || anterior;
+  if (valor?.startsWith('storage:') && valor === anterior) return valor;
   if (valor && /^(https:\/\/|assets\/|data:image\/(png|jpeg|webp|avif);base64,)/i.test(valor)) return valor;
   throw new Error('Sube una imagen o indica una URL HTTPS o una ruta dentro de assets/.');
 }
@@ -261,7 +295,7 @@ formPieza.addEventListener('submit', async evento => {
     const titulo = campos.titulo.value.trim();
     if (!titulo) throw new Error('Escribe el título de la pieza.');
     if (enVenta && !(tamanos ?? borrador.tamanos).length) throw new Error('Añade al menos un tamaño para vender esta lámina.');
-    const imagen = await leerImagen(campos.archivo.files[0], campos.imagen.value, piezaActiva && imagenPieza(piezaActiva));
+    const imagen = await leerImagen(campos.archivo.files[0], campos.imagen.value, piezaActiva && (piezaActiva.imagen || imagenPieza(piezaActiva)));
     const pieza = {
       archivo: piezaActiva?.archivo || 'pieza-' + crypto.randomUUID(),
       titulo, imagen,
@@ -326,7 +360,7 @@ for (const [clave, nombre] of Object.entries(nombresTextos)) {
   etiqueta.append(campo);
   document.querySelector('#campos-textos').append(etiqueta);
 }
-formTextos.elements.portada.value = borrador.portada.startsWith('data:') ? '' : borrador.portada;
+formTextos.elements.portada.value = /^(data:|storage:)/.test(borrador.portada) ? '' : borrador.portada;
 formTextos.elements.instagram.value = borrador.instagram;
 
 formTextos.addEventListener('submit', async evento => {
@@ -387,10 +421,98 @@ formularioAcceso.addEventListener('submit', evento => {
   document.querySelector('[data-panel="porfolio"]').focus();
 });
 
-document.querySelector('#salir-admin').addEventListener('click', () => {
+document.querySelector('#salir-admin').addEventListener('click', async () => {
+  if (clienteEditor) {
+    try {
+      await guardados;
+      const { error } = await clienteEditor.auth.signOut({ scope: 'local' });
+      if (error) throw error;
+      sessionStorage.removeItem(claveAcceso);
+      location.reload();
+    } catch (error) {
+      estado.textContent = 'No se pudo cerrar la sesión. ' + error.message;
+    }
+    return;
+  }
   sessionStorage.removeItem(claveAcceso);
   mostrarAcceso(false);
   formularioAcceso.elements.usuario.focus();
 });
 
 mostrarAcceso(sessionStorage.getItem(claveAcceso) === 'activa');
+
+const accesoReal = document.querySelector('#form-acceso-real');
+const estadoAccesoReal = document.querySelector('#estado-acceso-real');
+const botonPublicar = document.querySelector('#publicar');
+
+async function activarEdicionCompartida() {
+  try {
+    const cliente = await obtenerSupabase();
+    const { data: { session } } = await cliente.auth.getSession();
+    if (!session) return;
+    const { data: editor, error } = await cliente.from('carla_arte_editores')
+      .select('usuario').eq('usuario', session.user.id).maybeSingle();
+    if (error) throw error;
+    if (!editor) {
+      estadoAccesoReal.textContent = 'Esta cuenta no tiene acceso de edición a Carla Arte.';
+      return;
+    }
+    const remoto = await leerContenidoRemoto(cliente, 'borrador');
+    await resolverImagenesRemotas(cliente, remoto.contenido);
+    clienteEditor = cliente;
+    revisionBorrador = remoto.revision;
+    borrador = remoto.contenido;
+    formTamanos.querySelector('.filas-tamanos').replaceChildren();
+    borrador.tamanos.forEach(tamano => filaTamano(formTamanos, tamano));
+    for (const clave of Object.keys(nombresTextos)) {
+      formTextos.elements[clave].value = borrador.textos[clave] ?? '';
+    }
+    formTextos.elements.portada.value = /^(data:|storage:)/.test(borrador.portada) ? '' : borrador.portada;
+    formTextos.elements.instagram.value = borrador.instagram;
+    zonaAdmin.querySelectorAll('a[href$="?borrador"]').forEach(enlace => { enlace.href += '=compartido'; });
+    mostrarListas();
+    botonPublicar.hidden = false;
+    estado.textContent = 'Editando el borrador compartido.';
+    mostrarAcceso(true);
+  } catch (error) {
+    estadoAccesoReal.textContent = 'No se pudo conectar con Supabase. ' + error.message;
+  }
+}
+
+accesoReal.addEventListener('submit', async evento => {
+  evento.preventDefault();
+  evento.submitter.disabled = true;
+  try {
+    const cliente = await obtenerSupabase();
+    const { error } = await cliente.auth.signInWithOtp({
+      email: accesoReal.elements.correo.value.trim(),
+      options: { shouldCreateUser: false, emailRedirectTo: new URL('admin.html', location.href).href },
+    });
+    if (error) throw error;
+    estadoAccesoReal.textContent = 'Consulta tu correo para abrir el enlace de acceso.';
+  } catch (error) {
+    estadoAccesoReal.textContent = 'No se pudo enviar el enlace. ' + error.message;
+  } finally {
+    evento.submitter.disabled = false;
+  }
+});
+
+botonPublicar.addEventListener('click', async () => {
+  if (!clienteEditor) return;
+  botonPublicar.disabled = true;
+  try {
+    const pendiente = guardados;
+    await pendiente;
+    if (pendiente !== guardados) throw new Error('Hay cambios guardándose. Vuelve a pulsar Publicar.');
+    const { data, error } = await clienteEditor.rpc('carla_arte_publicar', { revision_esperada: revisionBorrador });
+    if (error) throw error;
+    if (!data) throw new Error('El borrador cambió desde otro dispositivo. Recarga antes de publicar.');
+    estado.textContent = 'Cambios publicados en el porfolio y la tienda.';
+  } catch (error) {
+    estado.textContent = 'No se pudo publicar. ' + error.message;
+  } finally {
+    botonPublicar.disabled = false;
+  }
+});
+
+activarEdicionCompartida();
