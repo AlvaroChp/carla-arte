@@ -1,6 +1,15 @@
 ﻿.administracion { padding-block: 36px 64px; }
 .administracion h1 { font-size: clamp(52px, 8vw, 95px); margin-bottom: 20px; }
 .administracion p { line-height: 1.5; color: var(--suave); }
+.acceso-admin { max-width: 420px; padding-block: 52px; }
+.acceso-admin h1 { font-size: clamp(45px, 9vw, 72px); margin-block: 28px 10px; }
+.acceso-admin form, .acceso-admin label { display: grid; gap: 8px; }
+.acceso-admin form { margin-top: 22px; }
+.acceso-admin input { background: var(--fondo); color: var(--tinta); border: 1px solid var(--linea); padding: 10px; font: inherit; }
+.acceso-admin .boton { justify-content: center; }
+#error-acceso { color: var(--acento); }
+#error-acceso:empty { display: none; }
+.acciones-admin { display: flex; flex-wrap: wrap; gap: 6px; }
 .menu-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 22px; }
 .menu-admin [aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
 .panel-admin { border-top: 1px solid var(--linea); padding-top: 22px; }

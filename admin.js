@@ -360,3 +360,37 @@ document.querySelector('#exportar').addEventListener('click', () => {
 });
 
 mostrarListas();
+
+const claveAcceso = 'carla-arte-acceso-demo';
+const accesoAdmin = document.querySelector('#acceso-admin');
+const zonaAdmin = document.querySelector('#zona-admin');
+const formularioAcceso = document.querySelector('#form-acceso');
+const errorAcceso = document.querySelector('#error-acceso');
+
+function mostrarAcceso(sesionActiva) {
+  accesoAdmin.hidden = sesionActiva;
+  zonaAdmin.hidden = !sesionActiva;
+}
+
+formularioAcceso.addEventListener('submit', evento => {
+  evento.preventDefault();
+  const { usuario, contrasena } = formularioAcceso.elements;
+  if (usuario.value.trim() !== 'admin' || contrasena.value !== '123') {
+    errorAcceso.textContent = 'Usuario o contraseña incorrectos.';
+    contrasena.select();
+    return;
+  }
+  sessionStorage.setItem(claveAcceso, 'activa');
+  formularioAcceso.reset();
+  errorAcceso.textContent = '';
+  mostrarAcceso(true);
+  document.querySelector('[data-panel="porfolio"]').focus();
+});
+
+document.querySelector('#salir-admin').addEventListener('click', () => {
+  sessionStorage.removeItem(claveAcceso);
+  mostrarAcceso(false);
+  formularioAcceso.elements.usuario.focus();
+});
+
+mostrarAcceso(sessionStorage.getItem(claveAcceso) === 'activa');

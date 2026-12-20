@@ -5,19 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Administración — Carla Arte</title>
   <link rel="stylesheet" href="estilo.css?v=2">
-  <link rel="stylesheet" href="admin.css?v=cuadricula">
+  <link rel="stylesheet" href="admin.css?v=acceso">
   <script src="contenido.js?v=3" defer></script>
   <script src="sitio.js?v=3" defer></script>
-  <script src="admin.js?v=4" defer></script>
+  <script src="admin.js?v=acceso" defer></script>
 </head>
 <body>
+  <section class="marco acceso-admin" id="acceso-admin" aria-labelledby="titulo-acceso">
+    <a class="firma" href="index.html">Carla<span>.</span></a>
+    <h1 id="titulo-acceso">Administración</h1>
+    <p>Acceso de demostración</p>
+    <form id="form-acceso" method="post">
+      <label>Usuario <input name="usuario" autocomplete="username" required></label>
+      <label>Contraseña <input name="contrasena" type="password" autocomplete="current-password" required></label>
+      <p id="error-acceso" role="alert"></p>
+      <button class="boton oscuro" type="submit">Entrar</button>
+    </form>
+  </section>
+  <div id="zona-admin" hidden>
   <header class="cabecera marco">
     <a class="firma" href="index.html">Carla<span>.</span></a>
     <nav aria-label="Vistas previas">
       <a href="index.html?borrador" target="_blank" rel="noopener">Ver porfolio ↗</a>
       <a href="tienda.html?borrador" target="_blank" rel="noopener">Ver tienda ↗</a>
     </nav>
-    <button class="boton oscuro" type="button" id="exportar">Exportar cambios</button>
+    <div class="acciones-admin">
+      <button class="boton oscuro" type="button" id="exportar">Exportar cambios</button>
+      <button class="boton" type="button" id="salir-admin">Cerrar sesión</button>
+    </div>
   </header>
   <main class="marco administracion">
     <h1>Administración</h1>
@@ -106,5 +121,6 @@
       <button class="boton" type="button">Quitar tamaño</button>
     </div>
   </template>
+  </div>
 </body>
 </html>
