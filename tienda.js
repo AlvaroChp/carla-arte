@@ -69,7 +69,6 @@ for (const [archivo, titulo] of laminas) {
     actualizarCesta();
     document.querySelector('#aviso-cesta').textContent =
       item.cantidad + ' × ' + titulo + ' en ' + tamano + ' en la cesta.';
-    dialogoCesta.showModal();
   });
   catalogo.append(tarjeta);
 }
