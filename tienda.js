@@ -1,12 +1,3 @@
-﻿const laminas = new Map([
-  ['retrato-ginkgo', 'Entre hojas de ginkgo'],
-  ['portada', 'Entre espinas'],
-  ['ruinas-nocturnas', 'Las ruinas a medianoche'],
-  ['espinas', 'Herbario de espinas'],
-  ['busto-clasico', 'Fragmento clásico'],
-  ['cuervos', 'Dos cuervos'],
-]);
-const precios = { A5: 12, A4: 18, A3: 26 };
 const moneda = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const cesta = new Map();
 const catalogo = document.querySelector('#catalogo');
@@ -22,7 +13,7 @@ function actualizarCesta() {
 
   for (const [clave, item] of cesta) {
     unidades += item.cantidad;
-    subtotal += item.cantidad * precios[item.tamano];
+    subtotal += item.cantidad * item.centimos;
     const fila = document.createElement('li');
     const descripcion = document.createElement('span');
     descripcion.textContent = item.titulo + ' · ' + item.tamano + ' × ' + item.cantidad;
@@ -44,12 +35,18 @@ function actualizarCesta() {
 
   document.querySelector('#cantidad-cesta').textContent = unidades;
   document.querySelector('#cesta-vacia').hidden = unidades > 0;
-  document.querySelector('#total-cesta').textContent = unidades ? 'Subtotal ' + moneda.format(subtotal) : '';
+  document.querySelector('#total-cesta').textContent = unidades ? 'Subtotal ' + moneda.format(subtotal / 100) : '';
 }
 
-for (const [archivo, titulo] of laminas) {
+for (const archivo of contenido.tienda) {
+  const pieza = contenido.piezas.find(item => item.archivo === archivo && item.formato === 'lamina');
+  const tamanos = pieza?.tamanos ?? contenido.tamanos;
+  if (!pieza || !tamanos.length) continue;
+  const { titulo } = pieza;
   const tarjeta = plantilla.content.cloneNode(true);
-  tarjeta.querySelector('img').src = 'assets/' + archivo + '.webp';
+  const imagen = tarjeta.querySelector('img');
+  imagen.src = imagenPieza(pieza);
+  imagen.alt = pieza.alt;
   tarjeta.querySelector('h3').textContent = titulo;
   const formulario = tarjeta.querySelector('form');
   const selector = formulario.elements.tamano;
@@ -58,7 +55,17 @@ for (const [archivo, titulo] of laminas) {
   const textoCompra = botonCompra.textContent;
   let confirmacionPendiente;
   selector.setAttribute('aria-label', 'Tamaño de ' + titulo);
-  const actualizarPrecio = () => { precio.value = moneda.format(precios[selector.value]); };
+  tamanos.forEach(tamano => selector.add(new Option(
+    [tamano.nombre, tamano.medidas].filter(Boolean).join(' ? ')
+  )));
+  const precioBase = () => Math.round(tamanos[selector.selectedIndex].precio * 100);
+  const precioFinal = () => Math.round(precioBase() * (100 - (pieza.descuento || 0)) / 100);
+  const precioAnterior = formulario.querySelector('del');
+  const actualizarPrecio = () => {
+    precio.value = moneda.format(precioFinal() / 100);
+    precioAnterior.hidden = precioFinal() === precioBase();
+    precioAnterior.textContent = moneda.format(precioBase() / 100);
+  };
   selector.addEventListener('change', actualizarPrecio);
   actualizarPrecio();
 
@@ -66,7 +73,7 @@ for (const [archivo, titulo] of laminas) {
     evento.preventDefault();
     const tamano = selector.value;
     const clave = archivo + '-' + tamano;
-    const item = cesta.get(clave) || { titulo, tamano, cantidad: 0 };
+    const item = cesta.get(clave) || { titulo, tamano, centimos: precioFinal(), cantidad: 0 };
     item.cantidad += 1;
     cesta.set(clave, item);
     actualizarCesta();
@@ -82,6 +89,8 @@ for (const [archivo, titulo] of laminas) {
   });
   catalogo.append(tarjeta);
 }
+
+if (!catalogo.children.length) catalogo.textContent = 'Todav?a no hay l?minas disponibles.';
 
 abrirCesta.addEventListener('click', () => dialogoCesta.showModal());
 dialogoCesta.querySelector('.cerrar').addEventListener('click', () => dialogoCesta.close());

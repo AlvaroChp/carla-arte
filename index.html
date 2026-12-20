@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,8 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="galeria.js" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=2">
+  <script src="contenido.js?v=2" defer></script>
+  <script src="sitio.js" defer></script>
+  <script src="galeria.js?v=2" defer></script>
 </head>
 <body>
   <header class="cabecera marco">
@@ -17,31 +19,31 @@
     <nav aria-label="Principal">
       <a href="#galeria" data-abrir="tatuaje">Tatuajes</a>
       <a href="#galeria" data-abrir="lamina">Láminas</a>
-      <a href="#colecciones">Colecciones</a>
+      <a href="#colecciones"><span data-texto="coleccionesTitulo">Colecciones</span></a>
       <a href="tienda.html">Tienda</a>
-      <a href="#sobre">Sobre Carla</a>
+      <a href="#sobre"><span data-texto="sobreTitulo">Sobre Carla</span></a>
     </nav>
     <a class="contacto-link" href="#contacto">Contacto ↗</a>
   </header>
   <main id="inicio">
     <section class="portada marco" aria-labelledby="titulo">
       <div class="introduccion">
-        <p class="rotulo">CARLA BLASCO · XÀTIVA</p>
-        <h1 id="titulo">Sobre papel<br> <em>y piel.</em></h1>
-        <p class="descripcion">Tatuajes y láminas en Xàtiva. Línea, puntillismo y sombras en blanco y negro.</p>
+        <p class="rotulo" data-texto="portadaRotulo">CARLA BLASCO · XÀTIVA</p>
+        <h1 id="titulo"><span data-texto="portadaTitulo">Sobre papel</span><br> <em><span data-texto="portadaCursiva">y piel.</span></em></h1>
+        <p class="descripcion" data-texto="portadaDescripcion">Tatuajes y láminas en Xàtiva. Línea, puntillismo y sombras en blanco y negro.</p>
         <div class="acciones">
           <a class="boton oscuro" data-abrir="tatuaje" href="#galeria">Ver tatuajes <span aria-hidden="true">↗</span></a>
           <a class="boton" href="tienda.html">Tienda de láminas <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="lamina-portada">
-        <img src="assets/portada.webp" alt="Grabado en negro de una serpiente entre ramas con flores">
-        <figcaption>Entre espinas <span>Ilustración de muestra</span></figcaption>
+        <img src="assets/portada.webp" data-portada alt="Grabado en negro de una serpiente entre ramas con flores">
+        <figcaption><span data-texto="portadaPie">Entre espinas</span> <span data-texto="portadaNota">Ilustración de muestra</span></figcaption>
       </figure>
     </section>
     <section class="galeria marco" id="galeria" aria-labelledby="titulo-galeria">
       <div class="encabezado">
-        <div><h2 id="titulo-galeria">Galería</h2><p class="nota-galeria">Imágenes de muestra generadas para el prototipo.</p></div>
+        <div><h2 id="titulo-galeria" data-texto="galeriaTitulo">Galería</h2><p class="nota-galeria" data-texto="galeriaNota">Imágenes de muestra generadas para el prototipo.</p></div>
         <div class="filtros" role="group" aria-label="Formato">
           <button type="button" data-formato="todo" aria-pressed="true">Todo</button>
           <button type="button" data-formato="tatuaje" aria-pressed="false">Tatuajes</button>
@@ -53,35 +55,35 @@
       <div class="rejilla" id="piezas"></div>
     </section>
     <section class="colecciones marco" id="colecciones">
-      <h2>Colecciones</h2>
+      <h2><span data-texto="coleccionesTitulo">Colecciones</span></h2>
       <div class="temas">
         <article class="tema">
-          <h3>Botánica y fauna</h3>
-          <p>Polillas tatuadas, ramas en línea fina y dibujos de insectos.</p>
+          <h3 data-texto="coleccionNaturaleza">Botánica y fauna</h3>
+          <p data-texto="coleccionNaturalezaTexto">Polillas tatuadas, ramas en línea fina y dibujos de insectos.</p>
           <a href="#galeria" data-tema="Naturaleza">Ver muestras <span aria-hidden="true">↗</span></a>
         </article>
         <article class="tema">
-          <h3>Retrato y figura</h3>
-          <p>Rostros a puntillismo, bustos clásicos y estudios de figura.</p>
+          <h3 data-texto="coleccionRetrato">Retrato y figura</h3>
+          <p data-texto="coleccionRetratoTexto">Rostros a puntillismo, bustos clásicos y estudios de figura.</p>
           <a href="#galeria" data-tema="Retrato y figura">Ver muestras <span aria-hidden="true">↗</span></a>
         </article>
         <article class="tema">
-          <h3>Fantasía oscura</h3>
-          <p>Criaturas, calaveras y paisajes nocturnos dibujados en tinta.</p>
+          <h3 data-texto="coleccionFantasia">Fantasía oscura</h3>
+          <p data-texto="coleccionFantasiaTexto">Criaturas, calaveras y paisajes nocturnos dibujados en tinta.</p>
           <a href="#galeria" data-tema="Fantasía oscura">Ver muestras <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
     <section class="sobre marco" id="sobre">
-      <h2>Sobre Carla</h2>
-      <p>Carla Blasco es artista y tatuadora en Xàtiva, con formación en Bellas Artes y Restauración. En sus dibujos explora el puntillismo, el retrato y la fantasía oscura. Sus tatuajes van del trazo fino a composiciones de sombras y negros más densos.</p>
+      <h2><span data-texto="sobreTitulo">Sobre Carla</span></h2>
+      <p data-texto="biografia">Carla Blasco es artista y tatuadora en Xàtiva, con formación en Bellas Artes y Restauración. En sus dibujos explora el puntillismo, el retrato y la fantasía oscura. Sus tatuajes van del trazo fino a composiciones de sombras y negros más densos.</p>
     </section>
   </main>
   <footer class="marco pie" id="contacto">
-    <h2>Contacto</h2>
-    <p>Para consultar por un tatuaje en Xàtiva, puedes escribir a Carla en Instagram.</p>
+    <h2><span data-texto="contactoTitulo">Contacto</span></h2>
+    <p data-texto="contactoTexto">Para consultar por un tatuaje en Xàtiva, puedes escribir a Carla en Instagram.</p>
     <div class="acciones">
-      <a class="boton oscuro" href="https://www.instagram.com/carlabs_artwork/">@carlabs_artwork <span aria-hidden="true">↗</span></a>
+      <a class="boton oscuro" href="https://www.instagram.com/carlabs_artwork/" data-instagram>@carlabs_artwork <span aria-hidden="true">↗</span></a>
     </div>
     <small>Prototipo con imágenes y títulos de muestra.</small>
   </footer>

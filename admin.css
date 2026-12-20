@@ -1,0 +1,38 @@
+﻿.administracion { padding-block: 36px 64px; }
+.administracion h1 { font-size: clamp(52px, 8vw, 95px); margin-bottom: 20px; }
+.administracion p { line-height: 1.5; color: var(--suave); }
+.menu-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 22px; }
+.menu-admin [aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+.panel-admin { border-top: 1px solid var(--linea); padding-top: 22px; }
+.panel-admin h2 { font-size: clamp(38px, 5vw, 62px); }
+.panel-admin .encabezado { margin-bottom: 12px; }
+.lista-admin { list-style: none; padding: 0; display: grid; gap: 8px; }
+.fila-admin { display: grid; grid-template-columns: auto 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--linea); }
+.fila-admin.arrastre-destino { outline: 2px solid var(--acento); }
+.fila-admin img { width: 52px; height: 52px; object-fit: cover; }
+.fila-admin small { display: block; color: var(--suave); }
+.fila-admin .acciones { margin: 0; gap: 5px; }
+.asa-admin { cursor: grab; padding: 10px; color: var(--acento); }
+.administracion button:not(.oscuro), #form-pieza button:not(.oscuro) { background: transparent; }
+.administracion .menu-admin [aria-pressed="true"] { background: var(--tinta); }
+.campos-admin, .fila-tamano { display: grid; gap: 12px; margin-block: 14px; }
+.campos-admin { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.fila-tamano { grid-template-columns: minmax(80px, 1fr) minmax(115px, 1fr) minmax(80px, 1fr) auto; align-items: end; }
+.alta-tienda { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.administracion label, #form-pieza label { display: grid; gap: 5px; color: var(--suave); font-size: .85rem; }
+#form-pieza .marca-admin { display: flex; gap: 8px; align-items: center; }
+.administracion input, .administracion textarea, .administracion select,
+#form-pieza input, #form-pieza textarea, #form-pieza select {
+  width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--linea); color: var(--tinta);
+  background: var(--fondo); font: inherit;
+}
+#form-pieza input[type="checkbox"] { width: auto; }
+#opciones-venta { min-width: 0; border: 1px solid var(--linea); margin: 12px 0; }
+#opciones-venta > label { margin-block: 8px; }
+#estado, #error-pieza { color: var(--acento); margin-block: 10px; }
+#estado:empty, #error-pieza:empty { margin: 0; }
+@media (max-width: 650px) {
+  .fila-admin { grid-template-columns: auto 45px minmax(0, 1fr); }
+  .fila-admin .acciones { grid-column: 2 / -1; }
+  .fila-tamano { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

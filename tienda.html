@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,8 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=187350d">
-  <script src="tienda.js?v=187350d" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=2">
+  <script src="contenido.js?v=2" defer></script>
+  <script src="sitio.js" defer></script>
+  <script src="tienda.js?v=2" defer></script>
 </head>
 <body>
   <header class="cabecera marco">
@@ -22,14 +24,14 @@
   </header>
   <main class="marco">
     <section class="entrada-tienda" aria-labelledby="titulo-tienda">
-      <h1 id="titulo-tienda">Láminas <em>en tinta.</em></h1>
-      <p class="descripcion">Retratos a puntillismo, formas botánicas y escenas nocturnas.</p>
+      <h1 id="titulo-tienda"><span data-texto="tiendaTitulo">Láminas</span> <em><span data-texto="tiendaCursiva">en tinta.</span></em></h1>
+      <p class="descripcion" data-texto="tiendaDescripcion">Retratos a puntillismo, formas botánicas y escenas nocturnas.</p>
     </section>
     <section class="galeria" aria-labelledby="titulo-catalogo">
       <div class="encabezado">
         <div>
-          <h2 id="titulo-catalogo">Colección</h2>
-          <p class="nota-galeria">Ilustraciones generadas, formatos y precios de muestra.</p>
+          <h2 id="titulo-catalogo" data-texto="catalogoTitulo">Colección</h2>
+          <p class="nota-galeria"><span data-texto="catalogoNota">Ilustraciones generadas, formatos y precios de muestra.</span></p>
         </div>
       </div>
       <div id="catalogo" class="rejilla"></div>
@@ -56,11 +58,8 @@
       <h3></h3>
       <form class="compra">
         <label>Tamaño <select name="tamano" aria-label="Tamaño de la lámina">
-          <option value="A4">A4 · 21 × 29,7 cm</option>
-          <option value="A5">A5 · 14,8 × 21 cm</option>
-          <option value="A3">A3 · 29,7 × 42 cm</option>
         </select></label>
-        <output></output>
+        <span class="precio-producto"><del hidden></del> <output></output></span>
         <button class="boton oscuro" type="submit">Añadir a la cesta</button>
       </form>
     </article>

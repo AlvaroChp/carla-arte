@@ -93,7 +93,9 @@ dialog p { padding-top: 8px; color: var(--suave); }
 .compra { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
 .compra label { display: grid; gap: 5px; font-size: .78rem; color: var(--suave); }
 .compra select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--linea); font: inherit; background: var(--fondo); color: var(--tinta); }
-.compra output { padding-bottom: 8px; font-weight: 600; white-space: nowrap; }
+.precio-producto { display: grid; text-align: right; padding-bottom: 8px; }
+.precio-producto del { color: var(--suave); font-size: .75rem; }
+.compra output { font-weight: 600; white-space: nowrap; }
 .compra button { grid-column: 1 / -1; justify-content: center; }
 .compra .compra-confirmada { background: var(--fondo); color: var(--acento); border-color: var(--acento); }
 .contenido-cesta { padding: clamp(24px, 5vw, 42px); }

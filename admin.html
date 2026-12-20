@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración — Carla Arte</title>
+  <link rel="stylesheet" href="estilo.css?v=2">
+  <link rel="stylesheet" href="admin.css">
+  <script src="contenido.js?v=2" defer></script>
+  <script src="sitio.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="cabecera marco">
+    <a class="firma" href="index.html">Carla<span>.</span></a>
+    <nav aria-label="Vistas previas">
+      <a href="index.html?borrador" target="_blank" rel="noopener">Ver porfolio ↗</a>
+      <a href="tienda.html?borrador" target="_blank" rel="noopener">Ver tienda ↗</a>
+    </nav>
+    <button class="boton oscuro" type="button" id="exportar">Exportar cambios</button>
+  </header>
+  <main class="marco administracion">
+    <h1>Administración</h1>
+    <p>Los borradores se guardan en este navegador. Abre el panel desde la misma dirección web que el porfolio y la tienda para previsualizarlos.</p>
+    <p>Para publicar, sustituye <code>contenido.js</code> en el repositorio por el archivo exportado y sube el cambio a GitHub.</p>
+    <p id="estado" role="status"></p>
+    <nav class="menu-admin" aria-label="Administración">
+      <button class="boton" type="button" data-panel="porfolio" aria-pressed="true">Porfolio</button>
+      <button class="boton" type="button" data-panel="tienda" aria-pressed="false">Tienda</button>
+      <button class="boton" type="button" data-panel="tamanos" aria-pressed="false">Tamaños y precios</button>
+      <button class="boton" type="button" data-panel="textos" aria-pressed="false">Textos e imágenes</button>
+    </nav>
+    <section id="panel-porfolio" class="panel-admin">
+      <div class="encabezado">
+        <h2>Piezas</h2>
+        <button class="boton oscuro" type="button" id="nueva-pieza">Añadir pieza</button>
+      </div>
+      <p>Arrastra las piezas por el asa para cambiar su orden en el porfolio.</p>
+      <ul class="lista-admin" id="lista-porfolio"></ul>
+    </section>
+    <section id="panel-tienda" class="panel-admin" hidden>
+      <div class="encabezado"><h2>Catálogo</h2></div>
+      <p>Arrastra las láminas para ordenarlas en la tienda. Edita cada ficha para aplicar descuentos o definir sus propios tamaños.</p>
+      <form class="alta-tienda" id="alta-tienda">
+        <label>Lámina del porfolio <select name="archivo" required></select></label>
+        <button class="boton oscuro" type="submit">Añadir a la tienda</button>
+      </form>
+      <ul class="lista-admin" id="lista-tienda"></ul>
+    </section>
+    <section id="panel-tamanos" class="panel-admin" hidden>
+      <h2>Tamaños y precios</h2>
+      <p>Se aplican a las láminas que usan los tamaños generales.</p>
+      <form id="tamanos-globales">
+        <div class="filas-tamanos"></div>
+        <button class="boton sumar-tamano" type="button">Añadir tamaño</button>
+        <button class="boton oscuro" type="submit">Guardar tamaños</button>
+      </form>
+    </section>
+    <section id="panel-textos" class="panel-admin" hidden>
+      <h2>Textos e imágenes</h2>
+      <form id="form-textos">
+        <div class="campos-admin" id="campos-textos"></div>
+        <div class="campos-admin">
+          <label>Imagen de portada · ruta o URL <input name="portada"></label>
+          <label>Subir imagen para la portada <input name="archivo" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label>
+          <label>Perfil de Instagram <input name="instagram" type="url" required></label>
+        </div>
+        <button class="boton oscuro" type="submit">Guardar contenido</button>
+      </form>
+    </section>
+  </main>
+  <dialog id="editar-pieza" aria-labelledby="titulo-edicion">
+    <div class="contenido-cesta">
+      <button class="cerrar" type="button" aria-label="Cerrar edición">×</button>
+      <h2 id="titulo-edicion">Editar pieza</h2>
+      <form id="form-pieza">
+        <div class="campos-admin">
+          <label>Título <input name="titulo" required></label>
+          <label>Tipo <select name="formato"><option value="lamina">Lámina</option><option value="tatuaje">Tatuaje</option></select></label>
+          <label>Temática <input name="tema" list="temas-admin"></label>
+          <datalist id="temas-admin"></datalist>
+          <label>Texto alternativo de la imagen <input name="alt"></label>
+          <label>Descripción de la pieza <textarea name="descripcion" rows="2"></textarea></label>
+          <label>Imagen · ruta o URL <input name="imagen"></label>
+          <label>Subir imagen <input name="archivo" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label>
+          <label class="marca-admin"><input name="visible" type="checkbox"> Mostrar en el porfolio</label>
+        </div>
+        <fieldset id="opciones-venta">
+          <legend>Venta</legend>
+          <label class="marca-admin"><input name="venta" type="checkbox"> Mostrar en la tienda</label>
+          <label>Descuento (%) <input name="descuento" type="number" min="0" max="99" step="1"></label>
+          <label class="marca-admin"><input name="personalizar" type="checkbox"> Usar tamaños y precios propios</label>
+          <div id="variantes-pieza" hidden>
+            <div class="filas-tamanos"></div>
+            <button class="boton sumar-tamano" type="button">Añadir tamaño</button>
+          </div>
+        </fieldset>
+        <p id="error-pieza" role="alert"></p>
+        <button class="boton oscuro" type="submit">Guardar pieza</button>
+      </form>
+    </div>
+  </dialog>
+  <template id="fila-tamano">
+    <div class="fila-tamano">
+      <label>Tamaño <input name="nombre" required maxlength="35"></label>
+      <label>Medidas <input name="medidas" maxlength="60"></label>
+      <label>Precio (€) <input name="precio" type="number" min="0.50" max="99999" step="0.01" required></label>
+      <button class="boton" type="button">Quitar tamaño</button>
+    </div>
+  </template>
+</body>
+</html>
+
