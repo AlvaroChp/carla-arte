@@ -12,6 +12,37 @@ const errorPieza = document.querySelector('#error-pieza');
 const formTamanos = document.querySelector('#tamanos-globales');
 const formTextos = document.querySelector('#form-textos');
 let piezaActiva;
+let arrastrando = false;
+let cursorY = null;
+let fotogramaScroll = 0;
+
+function desplazarDuranteArrastre() {
+  const margen = Math.min(110, window.innerHeight / 4);
+  if (cursorY !== null) {
+    const arriba = Math.max(0, margen - cursorY);
+    const abajo = Math.max(0, cursorY - (window.innerHeight - margen));
+    const avance = Math.max(-18, Math.min(18, (abajo - arriba) / 5));
+    if (avance) window.scrollBy({ top: avance, behavior: 'instant' });
+  }
+  fotogramaScroll = requestAnimationFrame(desplazarDuranteArrastre);
+}
+
+function detenerArrastre() {
+  arrastrando = false;
+  cursorY = null;
+  cancelAnimationFrame(fotogramaScroll);
+}
+
+document.addEventListener('dragover', evento => {
+  if (!arrastrando) return;
+  evento.preventDefault();
+  cursorY = evento.clientY;
+});
+document.addEventListener('dragleave', evento => {
+  if (evento.relatedTarget === null) cursorY = null;
+});
+document.addEventListener('drop', detenerArrastre);
+document.addEventListener('dragend', detenerArrastre);
 
 function guardar(mensaje) {
   try {
@@ -64,6 +95,8 @@ function renderizarLista(lista, elementos, obtenerPieza, esTienda) {
     asa.addEventListener('dragstart', evento => {
       evento.dataTransfer.setData('text/plain', lista.id + ':' + indice);
       evento.dataTransfer.effectAllowed = 'move';
+      arrastrando = true;
+      fotogramaScroll = requestAnimationFrame(desplazarDuranteArrastre);
     });
     fila.addEventListener('dragover', evento => {
       evento.preventDefault();
@@ -74,6 +107,7 @@ function renderizarLista(lista, elementos, obtenerPieza, esTienda) {
     });
     fila.addEventListener('drop', evento => {
       evento.preventDefault();
+      detenerArrastre();
       fila.classList.remove('arrastre-destino');
       const [id, origen] = evento.dataTransfer.getData('text/plain').split(':');
       const posicion = Number(origen);
