@@ -56,7 +56,7 @@ for (const archivo of contenido.tienda) {
   let confirmacionPendiente;
   selector.setAttribute('aria-label', 'Tamaño de ' + titulo);
   tamanos.forEach(tamano => selector.add(new Option(
-    [tamano.nombre, tamano.medidas].filter(Boolean).join(' ? ')
+    [tamano.nombre, tamano.medidas].filter(Boolean).join(' · ')
   )));
   const precioBase = () => Math.round(tamanos[selector.selectedIndex].precio * 100);
   const precioFinal = () => Math.round(precioBase() * (100 - (pieza.descuento || 0)) / 100);
