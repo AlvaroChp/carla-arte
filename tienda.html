@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tienda de láminas de Carla Blasco.">
+  <title>Tienda de láminas — Carla Blasco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="tienda.js" defer></script>
+</head>
+<body>
+  <header class="cabecera marco">
+    <a class="firma" href="index.html">Carla<span>.</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Porfolio</a>
+      <a href="tienda.html" aria-current="page">Tienda</a>
+    </nav>
+    <button class="boton" id="abrir-cesta" type="button" aria-haspopup="dialog">Cesta (<span id="cantidad-cesta">0</span>)</button>
+  </header>
+  <main class="marco">
+    <section class="entrada-tienda" aria-labelledby="titulo-tienda">
+      <h1 id="titulo-tienda">Láminas <em>en tinta.</em></h1>
+      <p class="descripcion">Retratos a puntillismo, formas botánicas y escenas nocturnas.</p>
+    </section>
+    <section class="galeria" aria-labelledby="titulo-catalogo">
+      <div class="encabezado">
+        <div>
+          <h2 id="titulo-catalogo">Colección</h2>
+          <p class="nota-galeria">Ilustraciones generadas, formatos y precios de muestra.</p>
+        </div>
+      </div>
+      <div id="catalogo" class="rejilla"></div>
+      <p id="aviso-cesta" class="solo-lectura" role="status"></p>
+      <noscript>Activa JavaScript para consultar el catálogo y probar la cesta.</noscript>
+    </section>
+  </main>
+  <footer class="marco pie">
+    <a href="index.html">← Volver al porfolio</a>
+  </footer>
+  <dialog id="cesta" aria-labelledby="titulo-cesta">
+    <button class="cerrar" type="button" aria-label="Cerrar cesta" autofocus>×</button>
+    <section class="contenido-cesta">
+      <h2 id="titulo-cesta">Tu cesta</h2>
+      <ul class="lineas-cesta" id="lineas-cesta"></ul>
+      <p id="cesta-vacia">Tu cesta está vacía.</p>
+      <p class="total-cesta" id="total-cesta" aria-live="polite"></p>
+      <p class="nota-galeria">Tienda de demostración. El pago y los envíos quedan pendientes de configuración.</p>
+    </section>
+  </dialog>
+  <template id="plantilla-lamina">
+    <article class="producto">
+      <img width="512" height="512" loading="lazy" alt="">
+      <h3></h3>
+      <form class="compra">
+        <label>Tamaño <select name="tamano" aria-label="Tamaño de la lámina">
+          <option value="A4">A4 · 21 × 29,7 cm</option>
+          <option value="A3">A3 · 29,7 × 42 cm</option>
+        </select></label>
+        <output></output>
+        <button class="boton oscuro" type="submit">Añadir a la cesta</button>
+      </form>
+    </article>
+  </template>
+</body>
+</html>
