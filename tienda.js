@@ -6,7 +6,7 @@
   ['busto-clasico', 'Fragmento clásico'],
   ['cuervos', 'Dos cuervos'],
 ]);
-const precios = { A4: 18, A3: 26 };
+const precios = { A5: 12, A4: 18, A3: 26 };
 const moneda = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const cesta = new Map();
 const catalogo = document.querySelector('#catalogo');
@@ -54,6 +54,9 @@ for (const [archivo, titulo] of laminas) {
   const formulario = tarjeta.querySelector('form');
   const selector = formulario.elements.tamano;
   const precio = formulario.querySelector('output');
+  const botonCompra = formulario.querySelector('button');
+  const textoCompra = botonCompra.textContent;
+  let confirmacionPendiente;
   selector.setAttribute('aria-label', 'Tamaño de ' + titulo);
   const actualizarPrecio = () => { precio.value = moneda.format(precios[selector.value]); };
   selector.addEventListener('change', actualizarPrecio);
@@ -67,6 +70,13 @@ for (const [archivo, titulo] of laminas) {
     item.cantidad += 1;
     cesta.set(clave, item);
     actualizarCesta();
+    clearTimeout(confirmacionPendiente);
+    botonCompra.textContent = '✓ Añadida a la cesta';
+    botonCompra.classList.add('compra-confirmada');
+    confirmacionPendiente = setTimeout(() => {
+      botonCompra.textContent = textoCompra;
+      botonCompra.classList.remove('compra-confirmada');
+    }, 2000);
     document.querySelector('#aviso-cesta').textContent =
       item.cantidad + ' × ' + titulo + ' en ' + tamano + ' en la cesta.';
   });

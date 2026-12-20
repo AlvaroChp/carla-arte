@@ -95,6 +95,7 @@ dialog p { padding-top: 8px; color: var(--suave); }
 .compra select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--linea); font: inherit; background: var(--fondo); color: var(--tinta); }
 .compra output { padding-bottom: 8px; font-weight: 600; white-space: nowrap; }
 .compra button { grid-column: 1 / -1; justify-content: center; }
+.compra .compra-confirmada { background: var(--fondo); color: var(--acento); border-color: var(--acento); }
 .contenido-cesta { padding: clamp(24px, 5vw, 42px); }
 .contenido-cesta h2 { padding-right: 36px; }
 .lineas-cesta { list-style: none; padding: 0; margin: 16px 0; }
